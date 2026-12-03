@@ -42,12 +42,12 @@
 |---|---|
 | **What** | CRM + EMR + front desk + patient portal for a multi-branch physiotherapy clinic network |
 | **Status** | Operational: installed in production since July 2026, the teams work in it |
-| **Scale of the build** | 140+ API controllers · 110+ domain entities · about 100 screens · 26 landing-page blocks · 47 in-app lessons |
+| **Scale of the build** | 198 API controllers (1,316 endpoints) · 244 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons |
 | **Stack** | ASP.NET Core Web API on .NET 10 LTS · EF Core · SQL Server · SignalR · React 19 · TypeScript · Vite · MUI |
 | **Hosting** | Self-hosted on the clinic's own Windows servers, IIS reverse proxy in front of Kestrel |
 | **Languages** | Hebrew (RTL) first, light and dark themes from one design-token layer |
 | **My role** | Everything: requirements, data model, backend, frontend, design system, integrations, deployment, backups |
-| **Delivery record** | 1,305 tracked requirements · 876 closed with live evidence · 194 more proven in an isolated environment (November 2026) |
+| **Delivery record** | 1,118 tracked requirements · 776 closed with live evidence · 143 more proven in an isolated environment (December 2026) |
 
 ---
 
@@ -65,6 +65,17 @@
 <td width="25%" valign="top"><a href="assets/screens/08-form_builder_light.webp"><img src="assets/screens/08-form_builder_light.webp" alt="Clinical forms" width="100%"></a><br><sub><b>Clinical forms</b><br>Fields, required fields, signature.</sub></td>
 <td width="25%" valign="top"><a href="assets/screens/04-sales_forecast_light.webp"><img src="assets/screens/04-sales_forecast_light.webp" alt="Sales forecast" width="100%"></a><br><sub><b>Sales forecast</b><br>Every deal weighted by probability.</sub></td>
 <td width="25%" valign="top"><a href="assets/screens/05-access_light.webp"><img src="assets/screens/05-access_light.webp" alt="Users and permissions" width="100%"></a><br><sub><b>Users and permissions</b><br>By role, group and user.</sub></td>
+</tr>
+</table>
+
+<p align="center"><sub><b>New screens (December 2026)</b></sub></p>
+<table>
+<tr>
+<td width="20%" valign="top"><a href="assets/screens/09-leads_list_light.webp"><img src="assets/screens/09-leads_list_light.webp" alt="Leads list" width="100%"></a><br><sub><b>Leads list</b><br>Filters, saved views, bulk actions.</sub></td>
+<td width="20%" valign="top"><a href="assets/screens/10-reports_light.webp"><img src="assets/screens/10-reports_light.webp" alt="Reports" width="100%"></a><br><sub><b>Reports</b><br>Ready reports and the report builder.</sub></td>
+<td width="20%" valign="top"><a href="assets/screens/11-layout_designer_light.webp"><img src="assets/screens/11-layout_designer_light.webp" alt="Layout designer" width="100%"></a><br><sub><b>Layout designer</b><br>Tabs, areas and fields, no code.</sub></td>
+<td width="20%" valign="top"><a href="assets/screens/12-privacy_requests_light.webp"><img src="assets/screens/12-privacy_requests_light.webp" alt="Patient rights" width="100%"></a><br><sub><b>Patient rights</b><br>Data requests and full export.</sub></td>
+<td width="20%" valign="top"><a href="assets/screens/13-email_sample_light.webp"><img src="assets/screens/13-email_sample_light.webp" alt="Outgoing e-mail" width="100%"></a><br><sub><b>Outgoing e-mail</b><br>One design for every e-mail.</sub></td>
 </tr>
 </table>
 
@@ -135,6 +146,38 @@ Most clinics run a scheduling tool, a separate medical record, a separate lead t
 - A full backup every night, and a restore that was actually tested.
 - A built-in guide with 47 lessons.
 
+**New since November 2026**
+
+*Leads*
+- Leads arrive from an external lead platform in two intake modes, are assigned to a rep and routed by rules.
+- Lead statuses, and bulk actions straight from the list: assign, change status, send.
+- Permissions by category and by individual user; the cost of every lead.
+
+*Reports*
+- Five ready reports: cancellations with the cancellation reason, no-shows, therapist utilization, lead conversion and WhatsApp response time.
+- A report builder, with access to every report by group (synced automatically with the user groups) and export to Excel.
+
+*No-code*
+- A drag-and-drop layout designer for fields, tabs and pick lists; menus and reports are arranged from the screens, with no deploy.
+- A "where is this value stored" inspector on every field.
+
+*Channels*
+- WhatsApp first, SMS as an automatic fallback, e-mail always in addition. The portal sign-in code goes by SMS or e-mail only.
+- Hourly and daily sending caps, and a short daily report of what was sent.
+- An instant alert to the service center's shared inbox on every missed call.
+- Every outgoing e-mail, server alerts included, in one consistent design.
+
+*Privacy*
+- Patient data requests: approval and export only by permission holders; a full export of everything the system holds on a patient, with an audit e-mail on every export.
+
+*Calendar*
+- One-way sync from the system to each therapist's Outlook calendar: only their own calendar, and every event removed on disconnect.
+
+*Operations*
+- A monthly restore drill from the cloud backup.
+- Automatic deletion of technical rows only, never medical data.
+- Two-step sign-in for every user.
+- Multilingual screens, for the staff and in the patient portal; self-booking in the portal.
 **Also in the system**
 - AI interpretation of fall-risk measurements, shown to the clinician as a non-binding suggestion.
 - WhatsApp conversations answered from the shared inbox.
@@ -167,7 +210,7 @@ Most clinics run a scheduling tool, a separate medical record, a separate lead t
 
 **Clean Architecture** in three projects: `Api` (controllers, authorization, real-time hub), `Core` (entities, rules, engines) and `Infrastructure` (EF Core, integrations, jobs). A React single-page app sits on top and SQL Server underneath. The whole system is self-hosted on Windows: IIS terminates TLS and proxies to Kestrel.
 
-- **Authentication.** Short-lived JWT access tokens with refresh-token rotation, an optional second step at sign-in, an idle screen lock after 15 minutes and a hard session end after 8 hours.
+- **Authentication.** Short-lived JWT access tokens with refresh-token rotation, a second sign-in step for every user, an idle screen lock after 15 minutes and a hard session end after 8 hours.
 - **Authorization.** Deny by default. Each route declares its decision, and the decisions are covered by tests. Which leads a role may see is filtered on the server, not in the UI.
 - **Audit.** An EF Core interceptor writes who, what, when and old → new for every entity change; opening a patient card is logged as well. Secrets are redacted before they reach the log.
 - **Real time.** A SignalR hub pushes change events, so calendars, boards and the waiting room refresh across users without a reload.
@@ -220,9 +263,9 @@ flowchart LR
 | Data access | Entity Framework Core, code-first migrations, SQL Server |
 | Real time | SignalR |
 | Frontend | React 19, TypeScript, Vite, MUI, design tokens for light and dark, full RTL |
-| API surface | 140+ controllers, explicit authorization decision on every route |
-| Domain model | 110+ entities, per-clinic data scoping |
-| UI surface | About 100 routed screens, including public and patient-facing pages |
+| API surface | 198 controllers and 1,316 endpoints, explicit authorization decision on every route |
+| Domain model | 244 entities, per-clinic data scoping |
+| UI surface | 130 screens on 137 routes, including public and patient-facing pages |
 | Sessions | Access token + rotating refresh token · screen lock after 15 min idle · session end after 8 h |
 | Portal sign-in | ID number + one-time code, valid 5 minutes, single use |
 | Documents | Locked PDF with SHA-256 fingerprint · editable Word export |
