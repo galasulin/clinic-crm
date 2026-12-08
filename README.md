@@ -42,7 +42,7 @@
 |---|---|
 | **What** | CRM + EMR + front desk + patient portal for a multi-branch physiotherapy clinic network |
 | **Status** | Operational: installed in production since July 2026, the teams work in it |
-| **Scale of the build** | 198 API controllers (1,316 endpoints) · 244 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons |
+| **Scale of the build** | 199 API controllers (1,324 endpoints) · 245 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons |
 | **Stack** | ASP.NET Core Web API on .NET 10 LTS · EF Core · SQL Server · SignalR · React 19 · TypeScript · Vite · MUI |
 | **Hosting** | Self-hosted on the clinic's own Windows servers, IIS reverse proxy in front of Kestrel |
 | **Languages** | Hebrew (RTL) first, light and dark themes from one design-token layer |
@@ -185,6 +185,13 @@ Most clinics run a scheduling tool, a separate medical record, a separate lead t
 - Invoice allocation numbers against the tax authority's service.
 - A post-visit satisfaction survey.
 
+*Security and reliability (December 2026)*
+- The screen lock now locks the session on the server too: while locked, tokens are refused until the person signs in again.
+- Refresh tokens are stored only as a hash, and the audit log can be corrected only through owner-run database procedures; declared secrets are redacted before they reach it.
+- An alert e-mail when someone exports more rows than the owner's thresholds allow, and one when outbound messages get stuck (plus a "back to normal" message).
+- An e-mail the mail server refused for a temporary reason is retried up to three times; a WhatsApp send that timed out waits before falling back to SMS.
+- Forms ask "close without saving?" before dropping typed text, and long migration actions run as background jobs the screen follows.
+
 ---
 
 ## 🧩 Module map
@@ -263,8 +270,8 @@ flowchart LR
 | Data access | Entity Framework Core, code-first migrations, SQL Server |
 | Real time | SignalR |
 | Frontend | React 19, TypeScript, Vite, MUI, design tokens for light and dark, full RTL |
-| API surface | 198 controllers and 1,316 endpoints, explicit authorization decision on every route |
-| Domain model | 244 entities, per-clinic data scoping |
+| API surface | 199 controllers and 1,324 endpoints, explicit authorization decision on every route |
+| Domain model | 245 entities, per-clinic data scoping |
 | UI surface | 130 screens on 137 routes, including public and patient-facing pages |
 | Sessions | Access token + rotating refresh token · screen lock after 15 min idle · session end after 8 h |
 | Portal sign-in | ID number + one-time code, valid 5 minutes, single use |

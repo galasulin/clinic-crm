@@ -100,8 +100,8 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
  <p class="lead" data-lang="en">One system that runs a five-branch clinic network: front desk, call center, clinical record, sales, marketing and a patient portal. Designed and built end to end by one person, self-hosted, Hebrew RTL first.</p>
  <p class="lead" data-lang="he">מערכת אחת שמנהלת רשת מכונים עם חמישה סניפים: קבלה, מוקד, תיק רפואי, מכירות, שיווק ופורטל מטופלים. תכנון ובנייה מקצה לקצה של אדם אחד, על שרתי הארגון, עברית ו-RTL מהיסוד.</p>
  <div class="chips" dir="ltr"><span>.NET 10 LTS</span><span>ASP.NET Core</span><span>React 19 + TypeScript</span><span>SQL Server</span><span>SignalR</span><span>Hebrew RTL</span></div>
- <div class="stats" data-lang="en"><div><b>198</b><span>API controllers</span></div><div><b>244</b><span>domain entities</span></div><div><b>130</b><span>screens</span></div><div><b>5</b><span>branches, one system</span></div><div><b>776</b><span>requirements closed with live evidence</span></div></div>
- <div class="stats" data-lang="he"><div><b>198</b><span>בקרי API</span></div><div><b>244</b><span>ישויות</span></div><div><b>130</b><span>מסכים</span></div><div><b>5</b><span>סניפים, מערכת אחת</span></div><div><b>776</b><span>דרישות נסגרו עם ראיה חיה</span></div></div>
+ <div class="stats" data-lang="en"><div><b>199</b><span>API controllers</span></div><div><b>245</b><span>domain entities</span></div><div><b>130</b><span>screens</span></div><div><b>5</b><span>branches, one system</span></div><div><b>776</b><span>requirements closed with live evidence</span></div></div>
+ <div class="stats" data-lang="he"><div><b>199</b><span>בקרי API</span></div><div><b>245</b><span>ישויות</span></div><div><b>130</b><span>מסכים</span></div><div><b>5</b><span>סניפים, מערכת אחת</span></div><div><b>776</b><span>דרישות נסגרו עם ראיה חיה</span></div></div>
  <div class="video" id="trailer"><video controls preload="metadata" playsinline poster="video/AposCRM-trailer-16x9-poster.jpg"><source src="video/AposCRM-trailer-16x9.mp4" type="video/mp4"></video></div>
  <p class="vnote" data-lang="en"><i>Preview · work in progress</i>Launch trailer, 2:18, recorded from an isolated demo instance with invented data. Hebrew captions are part of the video.</p>
  <p class="vnote" data-lang="he"><i>תצוגה מקדימה</i>טריילר ההשקה, 2:18 דקות, צולם ממופע הדגמה מבודד עם נתונים בדויים. הכיתוב בעברית הוא חלק מהסרטון.</p>
@@ -127,7 +127,7 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td><strong>Scale of the build</strong></td>
-<td>198 API controllers (1,316 endpoints) · 244 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons</td>
+<td>199 API controllers (1,324 endpoints) · 245 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons</td>
 </tr>
 <tr>
 <td><strong>Stack</strong></td>
@@ -309,6 +309,14 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 <li>Two-step sign-in for every user.</li>
 <li>Multilingual screens, for the staff and in the patient portal; self-booking in the portal.</li>
 </ul>
+<p><em>Security and reliability (December 2026)</em></p>
+<ul>
+<li>The screen lock now locks the session on the server too: while locked, tokens are refused until the person signs in again.</li>
+<li>Refresh tokens are stored only as a hash, and the audit log can be corrected only through owner-run database procedures; declared secrets are redacted before they reach it.</li>
+<li>An alert e-mail when someone exports more rows than the owner's thresholds allow, and one when outbound messages get stuck (plus a "back to normal" message).</li>
+<li>An e-mail the mail server refused for a temporary reason is retried up to three times; a WhatsApp send that timed out waits before falling back to SMS.</li>
+<li>Forms ask "close without saving?" before dropping typed text, and long migration actions run as background jobs the screen follows.</li>
+</ul>
 <p><strong>Also in the system</strong></p>
 <ul>
 <li>AI interpretation of fall-risk measurements, shown to the clinician as a non-binding suggestion.</li>
@@ -429,11 +437,11 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td>API surface</td>
-<td>198 controllers and 1,316 endpoints, explicit authorization decision on every route</td>
+<td>199 controllers and 1,324 endpoints, explicit authorization decision on every route</td>
 </tr>
 <tr>
 <td>Domain model</td>
-<td>244 entities, per-clinic data scoping</td>
+<td>245 entities, per-clinic data scoping</td>
 </tr>
 <tr>
 <td>UI surface</td>
@@ -515,7 +523,7 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td><strong>היקף הבנייה</strong></td>
-<td>198 בקרי API ‏(1,316 נקודות קצה) · 244 ישויות · 130 מסכים על 137 נתיבים · 26 רכיבים בעורך דפי הנחיתה · 47 שיעורים במדריך המובנה</td>
+<td>199 בקרי API ‏(1,324 נקודות קצה) · 245 ישויות · 130 מסכים על 137 נתיבים · 26 רכיבים בעורך דפי הנחיתה · 47 שיעורים במדריך המובנה</td>
 </tr>
 <tr>
 <td><strong>טכנולוגיה</strong></td>
@@ -697,6 +705,14 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 <li>אימות דו-שלבי לכל המשתמשים.</li>
 <li>מסכים רב-לשוניים לצוות ולפורטל המטופלים, וזימון עצמי בפורטל.</li>
 </ul>
+<p><em>אבטחה ואמינות (דצמבר 2026)</em></p>
+<ul>
+<li>נעילת המסך נועלת עכשיו גם את הסשן בשרת: כל עוד המסך נעול, האסימונים נדחים עד שהמשתמש נכנס מחדש.</li>
+<li>אסימוני הרענון נשמרים רק כ-hash, ויומן הביקורת ניתן לתיקון רק דרך פרוצדורות של בעל המסד; סודות מוצהרים מוסתרים לפני שהם מגיעים אליו.</li>
+<li>מייל התראה כשמישהו מייצא יותר שורות מהספים שהבעלים קבע, ומייל כשהודעות יוצאות נתקעות (וגם הודעת "חזר לתקין").</li>
+<li>מייל ששרת הדואר דחה מסיבה זמנית נשלח שוב עד שלוש פעמים; הודעת וואטסאפ שלא נענתה בזמן ממתינה לפני מעבר ל-SMS.</li>
+<li>טפסים שואלים "לסגור בלי לשמור?" לפני שטקסט שהוקלד הולך לאיבוד, ופעולות הסבה ארוכות רצות ברקע והמסך עוקב אחריהן.</li>
+</ul>
 <p><strong>ועוד במערכת</strong></p>
 <ul>
 <li>פרשנות AI למדידות סיכון הנפילה, שמוצגת למטפל כהמלצה לא מחייבת.</li>
@@ -817,11 +833,11 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td>שטח ה-API</td>
-<td>198 בקרים ו-1,316 נקודות קצה, החלטת הרשאה מפורשת לכל נתיב</td>
+<td>199 בקרים ו-1,324 נקודות קצה, החלטת הרשאה מפורשת לכל נתיב</td>
 </tr>
 <tr>
 <td>מודל הדומיין</td>
-<td>244 ישויות, תיחום נתונים לפי מרפאה</td>
+<td>245 ישויות, תיחום נתונים לפי מרפאה</td>
 </tr>
 <tr>
 <td>שטח הממשק</td>
