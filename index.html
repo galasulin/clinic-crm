@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic CRM / EMR · Gal Asulin</title>
-<meta name="description" content="A clinic CRM, EMR, front desk and patient portal for a five-branch clinic network. Designed and built end to end by Gal Asulin. Trailer, screens, capabilities and architecture.">
+<meta name="description" content="A clinic CRM, EMR, front desk and patient portal for a multi-branch clinic network. Designed and built end to end by Gal Asulin. Trailer, screens, capabilities and architecture.">
 <meta property="og:title" content="Clinic CRM / EMR · Gal Asulin">
-<meta property="og:description" content="One system for a five-branch clinic network: front desk, clinical record, sales, marketing and a patient portal.">
+<meta property="og:description" content="One system for a multi-branch clinic network: front desk, clinical record, sales, marketing and a patient portal.">
 <meta property="og:image" content="https://galasulin.github.io/clinic-crm/docs/showcase/hero.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,11 +97,11 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 <header class="hero"><div class="wrap">
  <div class="kicker"><span data-lang="en">Project showcase · in production since July 2026</span><span data-lang="he">תצוגת פרויקט · בייצור מיולי 2026</span></div>
  <h1>Clinic CRM / EMR</h1>
- <p class="lead" data-lang="en">One system that runs a five-branch clinic network: front desk, call center, clinical record, sales, marketing and a patient portal. Designed and built end to end by one person, self-hosted, Hebrew RTL first.</p>
- <p class="lead" data-lang="he">מערכת אחת שמנהלת רשת מכונים עם חמישה סניפים: קבלה, מוקד, תיק רפואי, מכירות, שיווק ופורטל מטופלים. תכנון ובנייה מקצה לקצה של אדם אחד, על שרתי הארגון, עברית ו-RTL מהיסוד.</p>
+ <p class="lead" data-lang="en">One system that runs a multi-branch clinic network: front desk, call center, clinical record, sales, marketing and a patient portal. Designed and built end to end by one person, self-hosted, Hebrew RTL first.</p>
+ <p class="lead" data-lang="he">מערכת אחת שמנהלת רשת מכונים עם כמה סניפים: קבלה, מוקד, תיק רפואי, מכירות, שיווק ופורטל מטופלים. תכנון ובנייה מקצה לקצה של אדם אחד, על שרתי הארגון, עברית ו-RTL מהיסוד.</p>
  <div class="chips" dir="ltr"><span>.NET 10 LTS</span><span>ASP.NET Core</span><span>React 19 + TypeScript</span><span>SQL Server</span><span>SignalR</span><span>Hebrew RTL</span></div>
- <div class="stats" data-lang="en"><div><b>199</b><span>API controllers</span></div><div><b>245</b><span>domain entities</span></div><div><b>130</b><span>screens</span></div><div><b>5</b><span>branches, one system</span></div><div><b>776</b><span>requirements closed with live evidence</span></div></div>
- <div class="stats" data-lang="he"><div><b>199</b><span>בקרי API</span></div><div><b>245</b><span>ישויות</span></div><div><b>130</b><span>מסכים</span></div><div><b>5</b><span>סניפים, מערכת אחת</span></div><div><b>776</b><span>דרישות נסגרו עם ראיה חיה</span></div></div>
+ <div class="stats" data-lang="en"><div><b>200</b><span>API controllers</span></div><div><b>246</b><span>domain entities</span></div><div><b>130</b><span>screens</span></div><div><b>1,342</b><span>API endpoints</span></div><div><b>776</b><span>requirements closed with live evidence</span></div></div>
+ <div class="stats" data-lang="he"><div><b>200</b><span>בקרי API</span></div><div><b>246</b><span>ישויות</span></div><div><b>130</b><span>מסכים</span></div><div><b>1,342</b><span>נקודות קצה</span></div><div><b>776</b><span>דרישות נסגרו עם ראיה חיה</span></div></div>
  <div class="video" id="trailer"><video controls preload="metadata" playsinline poster="video/AposCRM-trailer-16x9-poster.jpg"><source src="video/AposCRM-trailer-16x9.mp4" type="video/mp4"></video></div>
  <p class="vnote" data-lang="en"><i>Preview · work in progress</i>Launch trailer, 2:18, recorded from an isolated demo instance with invented data. Hebrew captions are part of the video.</p>
  <p class="vnote" data-lang="he"><i>תצוגה מקדימה</i>טריילר ההשקה, 2:18 דקות, צולם ממופע הדגמה מבודד עם נתונים בדויים. הכיתוב בעברית הוא חלק מהסרטון.</p>
@@ -127,7 +127,7 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td><strong>Scale of the build</strong></td>
-<td>199 API controllers (1,324 endpoints) · 245 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons</td>
+<td>200 API controllers (1,342 endpoints) · 246 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons</td>
 </tr>
 <tr>
 <td><strong>Stack</strong></td>
@@ -223,7 +223,7 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 <p><strong>Front desk and call center</strong></p>
 <ul>
 <li>A calendar by therapist, room and branch; a day view by room (including the gait lab); drag an appointment to a free slot; a small month calendar that jumps to a day; one button finds the next free slot.</li>
-<li>Five branches, each with its own opening hours and one-off exceptions.</li>
+<li>Every branch has its own opening hours and one-off exceptions.</li>
 <li>A waiting-room board: who has arrived, how long they have been waiting, and who is in treatment.</li>
 <li>An SMS the day before for appointments booked in the system, with a personal link to confirm, add to the phone calendar, open navigation, or cancel. A cancellation from the link opens a follow-up task, and every cancellation is listed with its reason and what was already handled.</li>
 <li>A slot that opens up is offered to a waiting patient through a personal link.</li>
@@ -315,7 +315,13 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 <li>Refresh tokens are stored only as a hash, and the audit log can be corrected only through owner-run database procedures; declared secrets are redacted before they reach it.</li>
 <li>An alert e-mail when someone exports more rows than the owner's thresholds allow, and one when outbound messages get stuck (plus a "back to normal" message).</li>
 <li>An e-mail the mail server refused for a temporary reason is retried up to three times; a WhatsApp send that timed out waits before falling back to SMS.</li>
-<li>Forms ask "close without saving?" before dropping typed text, and long migration actions run as background jobs the screen follows.</li>
+<li>Forms ask "close without saving?" before dropping typed text, and long-running actions run as background jobs the screen follows.</li>
+</ul>
+<p><em>Daily work (December 2026)</em></p>
+<ul>
+<li>A treatment package is edited or cancelled from the patient card, and a visit that was counted by mistake can be taken back, with a reason and an audit record.</li>
+<li>Merging two patients or two leads moves every linked record to the one that stays: appointments, activities, comments, custom fields and history.</li>
+<li>The custom fields the clinic placed on its layout also appear in the new-patient and new-lead forms, and are saved together with the card.</li>
 </ul>
 <p><strong>Also in the system</strong></p>
 <ul>
@@ -437,11 +443,11 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td>API surface</td>
-<td>199 controllers and 1,324 endpoints, explicit authorization decision on every route</td>
+<td>200 controllers and 1,342 endpoints, explicit authorization decision on every route</td>
 </tr>
 <tr>
 <td>Domain model</td>
-<td>245 entities, per-clinic data scoping</td>
+<td>246 entities, per-clinic data scoping</td>
 </tr>
 <tr>
 <td>UI surface</td>
@@ -523,7 +529,7 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td><strong>היקף הבנייה</strong></td>
-<td>199 בקרי API ‏(1,324 נקודות קצה) · 245 ישויות · 130 מסכים על 137 נתיבים · 26 רכיבים בעורך דפי הנחיתה · 47 שיעורים במדריך המובנה</td>
+<td>200 בקרי API ‏(1,342 נקודות קצה) · 246 ישויות · 130 מסכים על 137 נתיבים · 26 רכיבים בעורך דפי הנחיתה · 47 שיעורים במדריך המובנה</td>
 </tr>
 <tr>
 <td><strong>טכנולוגיה</strong></td>
@@ -619,7 +625,7 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 <p><strong>קבלה ומוקד</strong></p>
 <ul>
 <li>יומן לפי מטפל, חדר וסניף; תצוגת יום לפי חדרים (כולל מעבדת ההליכה); גרירת תור למשבצת פנויה; לוח חודשי קטן עם קפיצה ליום; כפתור שמוצא את התור הפנוי הבא.</li>
-<li>חמישה מרכזים, ולכל אחד שעות פעילות וחריגים.</li>
+<li>לכל סניף שעות פעילות וחריגים משלו.</li>
 <li>לוח חדר המתנה: מי הגיע, כמה הוא מחכה, ומי בטיפול.</li>
 <li>לתור שנקבע במערכת, SMS יום לפני עם קישור אישי: אישור הגעה, הוספה ליומן בטלפון, ניווט, או ביטול. ביטול מהקישור פותח משימה לתיאום, וכל ביטול מופיע עם הסיבה ומה כבר טופל.</li>
 <li>תור שהתפנה מוצע לממתין בקישור אישי.</li>
@@ -711,7 +717,13 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 <li>אסימוני הרענון נשמרים רק כ-hash, ויומן הביקורת ניתן לתיקון רק דרך פרוצדורות של בעל המסד; סודות מוצהרים מוסתרים לפני שהם מגיעים אליו.</li>
 <li>מייל התראה כשמישהו מייצא יותר שורות מהספים שהבעלים קבע, ומייל כשהודעות יוצאות נתקעות (וגם הודעת "חזר לתקין").</li>
 <li>מייל ששרת הדואר דחה מסיבה זמנית נשלח שוב עד שלוש פעמים; הודעת וואטסאפ שלא נענתה בזמן ממתינה לפני מעבר ל-SMS.</li>
-<li>טפסים שואלים "לסגור בלי לשמור?" לפני שטקסט שהוקלד הולך לאיבוד, ופעולות הסבה ארוכות רצות ברקע והמסך עוקב אחריהן.</li>
+<li>טפסים שואלים "לסגור בלי לשמור?" לפני שטקסט שהוקלד הולך לאיבוד, ופעולות ארוכות רצות ברקע והמסך עוקב אחריהן.</li>
+</ul>
+<p><em>עבודה יומיומית (דצמבר 2026)</em></p>
+<ul>
+<li>חבילת טיפולים נערכת או מבוטלת מכרטיס המטופל, וביקור שנספר בטעות אפשר להחזיר, עם סיבה ורישום ביומן הביקורת.</li>
+<li>מיזוג של שני מטופלים או שני לידים מעביר את כל הרשומות המקושרות אל הכרטיס שנשאר: תורים, פעילויות, תגובות, שדות מותאמים והיסטוריה.</li>
+<li>השדות המותאמים שהמרפאה הציבה בפריסה מופיעים גם בטופסי מטופל חדש וליד חדש, ונשמרים יחד עם הכרטיס.</li>
 </ul>
 <p><strong>ועוד במערכת</strong></p>
 <ul>
@@ -833,11 +845,11 @@ html[lang=en] span[data-lang=en],html[lang=he] span[data-lang=he]{display:inline
 </tr>
 <tr>
 <td>שטח ה-API</td>
-<td>199 בקרים ו-1,324 נקודות קצה, החלטת הרשאה מפורשת לכל נתיב</td>
+<td>200 בקרים ו-1,342 נקודות קצה, החלטת הרשאה מפורשת לכל נתיב</td>
 </tr>
 <tr>
 <td>מודל הדומיין</td>
-<td>245 ישויות, תיחום נתונים לפי מרפאה</td>
+<td>246 ישויות, תיחום נתונים לפי מרפאה</td>
 </tr>
 <tr>
 <td>שטח הממשק</td>

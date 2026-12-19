@@ -5,7 +5,7 @@
 <h1 align="center">Clinic CRM / EMR</h1>
 
 <p align="center">
-  <b>One system that runs a five-branch clinic network: front desk, call center, clinical record, sales, marketing and a patient portal.</b><br>
+  <b>One system that runs a multi-branch clinic network: front desk, call center, clinical record, sales, marketing and a patient portal.</b><br>
   Designed and built end to end by one person. Self-hosted. Hebrew RTL first.
 </p>
 
@@ -42,7 +42,7 @@
 |---|---|
 | **What** | CRM + EMR + front desk + patient portal for a multi-branch physiotherapy clinic network |
 | **Status** | Operational: installed in production since July 2026, the teams work in it |
-| **Scale of the build** | 199 API controllers (1,324 endpoints) · 245 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons |
+| **Scale of the build** | 200 API controllers (1,342 endpoints) · 246 domain entities · 130 screens on 137 routes · 26 landing-page blocks · 47 in-app lessons |
 | **Stack** | ASP.NET Core Web API on .NET 10 LTS · EF Core · SQL Server · SignalR · React 19 · TypeScript · Vite · MUI |
 | **Hosting** | Self-hosted on the clinic's own Windows servers, IIS reverse proxy in front of Kestrel |
 | **Languages** | Hebrew (RTL) first, light and dark themes from one design-token layer |
@@ -104,7 +104,7 @@ Most clinics run a scheduling tool, a separate medical record, a separate lead t
 
 **Front desk and call center**
 - A calendar by therapist, room and branch; a day view by room (including the gait lab); drag an appointment to a free slot; a small month calendar that jumps to a day; one button finds the next free slot.
-- Five branches, each with its own opening hours and one-off exceptions.
+- Every branch has its own opening hours and one-off exceptions.
 - A waiting-room board: who has arrived, how long they have been waiting, and who is in treatment.
 - An SMS the day before for appointments booked in the system, with a personal link to confirm, add to the phone calendar, open navigation, or cancel. A cancellation from the link opens a follow-up task, and every cancellation is listed with its reason and what was already handled.
 - A slot that opens up is offered to a waiting patient through a personal link.
@@ -190,7 +190,12 @@ Most clinics run a scheduling tool, a separate medical record, a separate lead t
 - Refresh tokens are stored only as a hash, and the audit log can be corrected only through owner-run database procedures; declared secrets are redacted before they reach it.
 - An alert e-mail when someone exports more rows than the owner's thresholds allow, and one when outbound messages get stuck (plus a "back to normal" message).
 - An e-mail the mail server refused for a temporary reason is retried up to three times; a WhatsApp send that timed out waits before falling back to SMS.
-- Forms ask "close without saving?" before dropping typed text, and long migration actions run as background jobs the screen follows.
+- Forms ask "close without saving?" before dropping typed text, and long-running actions run as background jobs the screen follows.
+
+*Daily work (December 2026)*
+- A treatment package is edited or cancelled from the patient card, and a visit that was counted by mistake can be taken back, with a reason and an audit record.
+- Merging two patients or two leads moves every linked record to the one that stays: appointments, activities, comments, custom fields and history.
+- The custom fields the clinic placed on its layout also appear in the new-patient and new-lead forms, and are saved together with the card.
 
 ---
 
@@ -270,8 +275,8 @@ flowchart LR
 | Data access | Entity Framework Core, code-first migrations, SQL Server |
 | Real time | SignalR |
 | Frontend | React 19, TypeScript, Vite, MUI, design tokens for light and dark, full RTL |
-| API surface | 199 controllers and 1,324 endpoints, explicit authorization decision on every route |
-| Domain model | 245 entities, per-clinic data scoping |
+| API surface | 200 controllers and 1,342 endpoints, explicit authorization decision on every route |
+| Domain model | 246 entities, per-clinic data scoping |
 | UI surface | 130 screens on 137 routes, including public and patient-facing pages |
 | Sessions | Access token + rotating refresh token · screen lock after 15 min idle · session end after 8 h |
 | Portal sign-in | ID number + one-time code, valid 5 minutes, single use |
